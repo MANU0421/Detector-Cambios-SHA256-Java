@@ -1,171 +1,203 @@
-# Detector-Cambios-SHA256-Java
-Programa en Java para detectar cambios en archivos utilizando SHA-256.
+# Detector de cambios en archivos con SHA-256
 
 ## 1. Descripción del proyecto
 
-El programa **Detector de cambios en archivos con SHA-256** está desarrollado en Java y tiene como finalidad identificar si un archivo ha sido modificado desde la última vez que fue registrado.
+El proyecto **Detector de cambios en archivos con SHA-256** es una aplicación desarrollada en Java que permite verificar la integridad de archivos digitales mediante la generación y comparación de huellas digitales criptográficas.
 
-Para realizar esta función, utiliza el algoritmo criptográfico **SHA-256**, que genera una huella digital a partir del contenido de un archivo. Esta huella está formada por 64 caracteres hexadecimales.
+Utiliza el algoritmo SHA-256 para calcular una huella del contenido de cada archivo. Esta información se almacena en un manifiesto para posteriormente compararla con una nueva huella y determinar si el archivo conserva su contenido original o ha sufrido modificaciones.
 
-Cuando se registra un archivo, el programa calcula su huella SHA-256 y la guarda como referencia. Posteriormente, cuando se desea verificar el archivo, vuelve a calcular su huella y la compara con la que se guardó anteriormente.
+La aplicación cuenta con una interfaz gráfica que facilita la selección de archivos, el registro de referencias, la verificación de integridad y la consulta del historial de operaciones.
 
-Si ambas huellas coinciden, significa que no se detectaron modificaciones en el contenido del archivo. Si son diferentes, significa que su contenido ha cambiado.
+## 2. Objetivo general
 
-Además, el programa permite consultar los archivos registrados, visualizar un historial de verificaciones, conocer cómo funciona SHA-256 y ejecutar pruebas automáticas para comprobar su funcionamiento.
+Desarrollar una aplicación en Java que permita verificar la integridad de archivos digitales mediante el cálculo, almacenamiento y comparación de huellas SHA-256, facilitando la identificación de modificaciones en su contenido.
 
-### Funciones principales
+## 3. Características principales
 
-- **Crear y guardar** la huella SHA-256 de un archivo.
-- **Verificar** si un archivo ha cambiado.
-- **Mostrar** los archivos registrados y sus huellas digitales.
-- **Consultar** el historial de verificaciones realizadas.
-- **Explicar** cómo funciona el algoritmo SHA-256.
-- **Ejecutar** pruebas automáticas para comprobar el funcionamiento del programa.
-- **Salir** del programa.
+- Generación de huellas digitales mediante SHA-256.
+- Selección de archivos desde la computadora.
+- Registro de identificadores y huellas digitales.
+- Validación para evitar identificadores duplicados.
+- Verificación de integridad mediante comparación de huellas.
+- Detección de archivos modificados.
+- Almacenamiento de referencias en un manifiesto.
+- Registro de operaciones en un historial.
+- Consulta de archivos registrados y verificaciones realizadas.
+- Procesamiento de archivos mediante bloques de 8192 bytes.
+- Interfaz gráfica desarrollada con Java Swing.
 
-# 2. ¿Qué se necesita para ejecutar el programa?
-Para ejecutar el programa se necesita contar con los siguientes elementos:
+## 4. Tecnologías utilizadas
 
-## Requisitos del sistema
+- **Lenguaje:** Java.
+- **Versión de compatibilidad:** Java 8.
+- **JDK utilizado:** Eclipse Temurin JDK 21.
+- **Entornos de desarrollo:** Visual Studio Code y Eclipse.
+- **Algoritmo criptográfico:** SHA-256.
+- **Interfaz gráfica:** Java Swing y AWT.
+- **Sistema operativo:** Windows.
+- **Control de versiones:** GitHub.
 
-| Recurso | Descripción |
+## 5. Estructura del proyecto
+
+El código fuente está organizado en cuatro clases principales, cada una encargada de una función específica.
+
+```text
+Detector-SHA256/
+│
+├── src/
+│   ├── App.java
+│   ├── CalculadorSHA256.java
+│   ├── GestorManifiesto.java
+│   └── Historial.java
+│
+├── build8/
+│
+├── DetectorSHA256.jar
+│
+├── Ejecutar.bat
+│
+├── README.md
+│
+└── .gitignore
+```
+
+### Descripción de las clases
+
+| Clase | Función |
 |---|---|
-| Lenguaje de programación | Java. |
-| Versión de Java | Java 8 o superior. |
-| JDK | Kit de desarrollo de Java para compilar y ejecutar el programa. |
-| Editor de código | Visual Studio Code, NetBeans, IntelliJ IDEA o Bloc de notas. |
-| Sistema operativo | Windows, Linux o macOS. |
-| Memoria RAM | 2 GB como mínimo recomendado para el entorno de desarrollo. |
-| Archivos | Código fuente `DetectorSHA256.java`. |
+| App.java | Administra la interfaz gráfica, el menú principal y la coordinación de las operaciones. |
+| CalculadorSHA256.java | Lee los archivos por bloques, calcula la huella SHA-256 y la convierte a formato hexadecimal. |
+| GestorManifiesto.java | Administra el almacenamiento y recuperación de referencias, además de validar identificadores duplicados. |
+| Historial.java | Registra y permite consultar las operaciones de verificación realizadas. |
 
-El programa no necesita instalar bibliotecas externas ni tener conexión a Internet, ya que utiliza clases y herramientas incluidas en Java.
+## 6. Funcionamiento del programa
 
+La aplicación cuenta con dos procesos principales:
 
-## 3. ¿Cómo compilar el programa?
+### 6.1. Generación de huellas digitales
 
-Para compilar el programa, se deben seguir los siguientes pasos:
+1. El usuario selecciona la opción para generar una huella.
+2. Selecciona un archivo de su computadora.
+3. El programa comprueba que el archivo exista y pueda leerse.
+4. Solicita un identificador para registrar el archivo.
+5. Valida que el identificador no esté registrado anteriormente.
+6. Calcula la huella digital utilizando SHA-256.
+7. Convierte el resultado a una cadena hexadecimal de 64 caracteres.
+8. Almacena el identificador y la huella en el manifiesto.
+9. Muestra el resultado de la operación.
 
-**Paso 1.** Instalar el JDK de Java en la computadora. Se requiere Java 8 o una versión superior.
+### 6.2. Verificación de integridad
 
-**Paso 2.** Guardar el código fuente con el siguiente nombre:
+1. El usuario selecciona la opción de verificar un archivo.
+2. Elige una referencia previamente registrada.
+3. Selecciona el archivo que desea comprobar.
+4. El programa calcula nuevamente su huella SHA-256.
+5. Compara la huella actual con la referencia almacenada.
+6. Si ambas coinciden, muestra el mensaje **ARCHIVO ÍNTEGRO**.
+7. Si son diferentes, muestra **CAMBIO DETECTADO**.
+8. Registra la fecha, el archivo, las huellas comparadas y el resultado en el historial.
 
-`DetectorSHA256.java`
+## 7. Requisitos para ejecutar el proyecto
 
-Es importante que el nombre del archivo coincida exactamente con el nombre de la clase pública del programa.
+Antes de ejecutar el programa es necesario contar con:
 
-**Paso 3.** Abrir la terminal o símbolo del sistema y ubicarse en la carpeta donde se encuentra guardado el archivo.
+- Sistema operativo Windows.
+- Java Development Kit (JDK) 8 o posterior.
+- Windows PowerShell.
+- Permisos de lectura y escritura en la carpeta del proyecto.
 
-**Paso 4.** Escribir el siguiente comando para compilar:
+La aplicación funciona localmente y no requiere conexión a Internet, servidores externos ni bibliotecas adicionales.
 
-`javac DetectorSHA256.java`
+## 8. Compilación y ejecución
 
-Este comando permite que el compilador de Java revise el código y, si no encuentra errores, genere un archivo `.class` que contiene el código compilado.
+### Paso 1. Descargar el proyecto
 
-**Paso 5.** Si no aparecen errores, significa que la compilación se realizó correctamente y se habrá generado el archivo:
+Descargar o clonar el repositorio desde GitHub y extraer los archivos en una carpeta de la computadora.
 
-`DetectorSHA256.class`
+### Paso 2. Abrir PowerShell
 
+Abrir Windows PowerShell dentro de la carpeta principal del proyecto.
 
+### Paso 3. Crear el directorio de compilación
 
-## 4. ¿Cómo ejecutar el programa?
+Ejecutar el siguiente comando:
 
-Después de compilar el código, se debe ejecutar desde la terminal utilizando el siguiente comando:
+```powershell
+New-Item -ItemType Directory -Path build8 -Force
+```
 
-`java DetectorSHA256`
+### Paso 4. Compilar el código fuente
 
-Al ejecutarse, aparecerá un menú principal con las siguientes opciones:
+Ejecutar el comando:
 
-| Opción | Función |
-|---|---|
-| 1 | Crear y guardar la huella de un archivo. |
-| 2 | Verificar si un archivo cambió. |
-| 3 | Ver archivos registrados. |
-| 4 | Consultar el historial de verificaciones. |
-| 5 | Consultar información sobre SHA-256. |
-| 6 | Ejecutar pruebas automáticas. |
-| 0 | Salir del programa. |
+```powershell
+javac --release 8 -encoding UTF-8 -d build8 (Get-ChildItem .\src\*.java).FullName
+```
 
-El usuario puede seleccionar cualquiera de las opciones escribiendo el número correspondiente y presionando **Enter**.
+### Paso 5. Generar el archivo JAR
 
+Ejecutar:
 
+```powershell
+jar cfe DetectorSHA256.jar App -C build8 .
+```
 
-## 5. ¿Cómo utilizar el programa?
+### Paso 6. Ejecutar el programa
 
-A continuación, se explica cómo utilizar las funciones principales del programa.
+Para iniciar la aplicación, utilizar:
 
-### Ejemplo 1. Registrar un archivo
+```powershell
+java -jar .\DetectorSHA256.jar
+```
 
-1. Seleccionar la opción **1** del menú principal.
-2. Escribir la ruta del archivo que se desea registrar.
-3. Presionar **Enter**.
-4. El programa calculará la huella digital utilizando el algoritmo SHA-256.
-5. Finalmente, mostrará la huella generada y confirmará que fue guardada correctamente.
+También es posible iniciar el programa haciendo doble clic en el archivo `Ejecutar.bat`, desde el explorador de archivos de Windows.
 
-**Ejemplo de ruta en Windows:**
+## 9. Pruebas realizadas
 
-`C:\Users\Usuario\Documents\prueba.txt`
+Se realizaron pruebas para comprobar el funcionamiento del detector de cambios mediante diferentes archivos y condiciones.
 
-El programa guardará la ruta del archivo junto con su huella SHA-256 en un archivo llamado:
+| Prueba | Entrada | Resultado esperado |
+|---|---|---|
+| 1 | Original.txt (47 bytes). | Generar una huella de 64 caracteres. |
+| 2 | Archivo original sin modificaciones. | Obtener el mensaje ARCHIVO ÍNTEGRO. |
+| 3 | Copia.txt modificado. | Detectar una diferencia entre las huellas. |
+| 4 | ArchivoGrande.bin (100 MiB). | Generar correctamente una huella. |
+| 5 | Validación mediante PowerShell. | Obtener la misma huella que en Java. |
+| 6 | Archivo renombrado. | Conservar la misma huella digital. |
+| 7 | Identificador duplicado. | Rechazar el registro duplicado. |
+| 8 | Archivo vacío. | Generar una huella válida. |
 
-`manifiesto_sha256.properties`
+Las pruebas permitieron comprobar la generación de huellas, la detección de modificaciones y el procesamiento de archivos de diferentes tamaños.
 
-Este archivo permite conservar las huellas originales para utilizarlas en futuras verificaciones.
+## 10. Limitaciones y seguridad
 
-### Ejemplo 2. Verificar si un archivo cambió
+El programa permite detectar modificaciones en el contenido de los archivos mediante la comparación de huellas SHA-256. Sin embargo, presenta algunas limitaciones:
 
-1. Seleccionar la opción **2** del menú principal.
-2. Escribir la ruta del archivo que se desea verificar.
-3. El programa calculará nuevamente su huella SHA-256.
-4. Comparará la huella actual con la que se registró anteriormente.
-5. Mostrará un mensaje indicando el resultado de la comparación.
+- No cifra el contenido de los archivos.
+- No impide que los documentos sean modificados o eliminados.
+- No identifica a la persona que realizó los cambios.
+- No garantiza por sí solo la autenticidad de los archivos.
+- No realiza supervisión automática o continua.
+- Si una persona modifica tanto el archivo como la huella almacenada en el manifiesto, podría engañar al sistema.
 
-Se pueden presentar dos resultados:
+Por ello, es importante conservar las referencias originales en un lugar seguro y utilizar mecanismos adicionales, como las firmas digitales, cuando se requiera mayor protección.
 
-- **SIN CAMBIOS:** Las huellas coinciden, por lo que no se detectaron modificaciones en el contenido del archivo.
-- **MODIFICADO:** Las huellas son diferentes, lo que indica que el contenido del archivo fue modificado.
+## 11. Repositorio del proyecto
 
-Para realizar esta verificación, el archivo debe haberse registrado previamente mediante la opción 1.
+El código fuente y los archivos correspondientes al proyecto se encuentran disponibles en el siguiente repositorio:
 
-### Ejemplo 3. Consultar archivos registrados
+[Detector-SHA256 en GitHub](https://github.com/221u0511-hash/Detector-SHA256)
 
-1. Seleccionar la opción **3** del menú principal.
-2. El programa mostrará la lista de archivos que han sido registrados.
-3. También mostrará la ruta y la huella SHA-256 correspondiente a cada archivo.
+## 12. Autores
 
-Esta función permite consultar los archivos registrados y conocer las huellas digitales almacenadas en el manifiesto.
+Proyecto desarrollado por estudiantes de Ingeniería Informática del Instituto Tecnológico Superior de San Andrés Tuxtla, para la asignatura de Criptografía.
 
-### Ejemplo 4. Consultar el historial
+- Monserrat Pucheta Conchi.
+- Guadalupe Teoba Comí.
+- José Manuel Rodríguez González.
 
-1. Seleccionar la opción **4** del menú principal.
-2. El programa mostrará las verificaciones realizadas anteriormente.
-3. Se podrá consultar la fecha, el resultado de cada verificación y la ruta del archivo.
+**Docente:** Erick de Jesús Téllez Vera.
 
-Esta información se almacena en un archivo llamado:
+**Grupo:** 910 B.
 
-`historial_sha256.txt`
-
-El historial permite llevar un registro de las verificaciones realizadas durante el uso del programa.
-
-### Ejemplo 5. Ejecutar pruebas automáticas
-
-1. Seleccionar la opción **6** del menú principal.
-2. El programa creará archivos temporales para realizar diferentes pruebas.
-3. Comprobará el funcionamiento de SHA-256 con archivos pequeños, archivos sin cambios, archivos modificados, archivos grandes y archivos vacíos.
-4. Mostrará el resultado de cada prueba mediante los mensajes **OK** o **FALLO**.
-
-Estas pruebas permiten comprobar que el cálculo de las huellas digitales funciona correctamente y que el programa puede detectar modificaciones en los archivos.
-
-## 6. Archivos que genera el programa
-
-Durante su funcionamiento, el programa crea dos archivos principales para almacenar información:
-
-| Archivo | Descripción |
-|---|---|
-| `manifiesto_sha256.properties` | Guarda las rutas de los archivos registrados junto con sus huellas digitales SHA-256. |
-| `historial_sha256.txt` | Almacena las fechas, los resultados de las verificaciones realizadas y las rutas de los archivos. |
-
-Estos archivos se crean automáticamente, cuando se utilizan las funciones correspondientes, en la carpeta desde donde se ejecuta el programa.
-
-El manifiesto permite conservar las huellas originales, mientras que el historial ayuda a consultar los resultados de las verificaciones anteriores.
-
-**Nota:** Es recomendable mantener protegido el archivo del manifiesto, ya que, si alguien modifica tanto el archivo original como su huella guardada, el programa podría no detectar la alteración.
+**Periodo:** Agosto – Diciembre 2026.
