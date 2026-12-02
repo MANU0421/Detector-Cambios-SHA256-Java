@@ -19,7 +19,7 @@ La aplicación funciona de manera local, por lo que no requiere conexión a Inte
 ### 3. Descarga del proyecto
 
 1. Ingresar al repositorio de GitHub:
-   https://github.com/221u0511-hash/Detector-SHA256
+   [https://github.com/MANU0421/Detector-Cambios-SHA256-Java](https://github.com/MANU0421/Detector-Cambios-SHA256-Java)
 2. Seleccionar la opción **Code**.
 3. Descargar el proyecto mediante **Download ZIP**.
 4. Extraer el contenido del archivo ZIP en una carpeta de la computadora.
