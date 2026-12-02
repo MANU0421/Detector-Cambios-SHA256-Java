@@ -182,13 +182,8 @@ El programa permite detectar modificaciones en el contenido de los archivos medi
 
 Por ello, es importante conservar las referencias originales en un lugar seguro y utilizar mecanismos adicionales, como las firmas digitales, cuando se requiera mayor protección.
 
-## 11. Repositorio del proyecto
 
-El código fuente y los archivos correspondientes al proyecto se encuentran disponibles en el siguiente repositorio:
-
-[Detector-SHA256 en GitHub](https://github.com/221u0511-hash/Detector-SHA256)
-
-## 12. Autores
+## 11. Autores
 
 Proyecto desarrollado por estudiantes de Ingeniería Informática del Instituto Tecnológico Superior de San Andrés Tuxtla, para la asignatura de Criptografía.
 
